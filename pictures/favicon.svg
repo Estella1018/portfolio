@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <g transform="translate(28 36) rotate(45) scale(1.2)">
+    <path fill="#c9a56b" fill-rule="evenodd" d="M-11 -24 H11 V-11 C11 2 5.5 12 0 25 C-5.5 12 -11 2 -11 -11 Z M0 -10 L5 -4 L0 2 L-5 -4 Z M-1.2 4 H1.2 V19 H-1.2 Z"/>
+  </g>
+</svg>
