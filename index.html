@@ -60,6 +60,13 @@
     }
     .btn:hover { background: #d8b886; }
     .btn:active { transform: translateY(1px); }
+    .btn.ghost { background: var(--night-2); color: var(--paper); }
+    .btn.ghost:hover { background: var(--night-3); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .bar nav a.nav-commission { color: var(--gold); }
+    .bar nav a.nav-commission:hover { color: var(--paper); }
+    .commission-note { margin-top: 28px; padding-top: 18px; border-top: 1px solid #cdbf9f; font-size: 1rem; }
+    .commission-note a { color: var(--seal); font-weight: 600; text-decoration-color: var(--gold); text-underline-offset: 4px; margin: 0 .2em; }
 
     .seal {
       display: inline-block; width: 64px; height: 64px; flex: none;
@@ -513,6 +520,7 @@
       <a href="#hobbies">愛好</a>
       <a href="#chronicles">未竟之誌</a>
       <a href="#contact">留言</a>
+      <a class="nav-commission" href="commission.html">委託合作</a>
     </nav>
   </header>
 
@@ -523,7 +531,7 @@
       <div class="hero-intro">
         <h1><span class="seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(36 27) rotate(45)"><path d="M-10 -24 H10 V-11 C10 2 5 12 0 24 C-5 12 -10 2 -10 -11 Z"/><path d="M-10 -17 H10"/><path class="cursor" d="M0 -9 L4.5 -3.5 L0 2 L-4.5 -3.5 Z" fill="currentColor" stroke="none"/><path d="M0 5 V20"/></g><path d="M15 48 C21 54 27 43 33 48 S44 55 51 48"/></svg></span>吳巧妍</h1>
         <p>陽明交大傳播與科技學系。寫小說、寫劇本，現在想把故事做成遊戲。</p>
-        <a class="btn" href="#works">翻開作品</a>
+        <div class="hero-actions"><a class="btn" href="#works">翻開作品</a><a class="btn ghost" href="commission.html">委託合作</a></div>
       </div>
       <p class="poem"><span>飄進歲月的<em>長河</em>裡</span><span>在紅塵俗世中</span><span>一醉不起</span></p>
     </div>
@@ -695,6 +703,7 @@
             <a href="mailto:wendy.violet0512@gmail.com">wendy.violet0512@gmail.com</a>
             <a href="https://www.linkedin.com/in/estellawu1018/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
+          <p class="commission-note">想找我做簡報、社群圖文或海報？請到<a href="commission.html">委託合作</a>頁看價目與流程。</p>
         </div>
         <form action="https://formspree.io/f/xqejovgw" method="POST" id="guest-form">
           <label>你的名字<input type="text" name="name" autocomplete="name" required></label>
