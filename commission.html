@@ -162,6 +162,30 @@
     .flow b { display: block; font: 700 1.1rem/1.5 var(--kai); color: var(--ink); }
     @media (max-width: 760px) { .flow { grid-template-columns: 1fr; } .flow li::after { display: none; } .flow li { padding: 0 0 0 48px; } }
 
+    /* 作品範例 */
+    .cases { max-width: 1120px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--margin) 0; }
+    .cases h2 { color: var(--paper); }
+    .cases .sec-head { margin-bottom: 20px; }
+    .cases .eyebrow { color: var(--gold); }
+    .case-intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 12px clamp(28px, 5vw, 64px); margin-bottom: clamp(28px, 4vw, 44px); }
+    .case-intro h3 { color: var(--paper); font-size: 1.5rem; }
+    .case-meta { color: var(--gold); font-size: .95rem; letter-spacing: .04em; margin-top: 4px; }
+    .case-intro > p { color: var(--mist); }
+    .case-group { margin-bottom: clamp(28px, 4vw, 44px); }
+    .case-group h4 { margin: 0 0 14px; font: 700 1.1rem/1.5 var(--kai); color: var(--paper); display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+    .case-group h4 span { font: 400 .95rem/1.5 var(--song); color: var(--mist); }
+    .case-group h4 a { font: 500 .95rem/1.5 var(--song); color: var(--gold); text-underline-offset: 4px; }
+    .case-group h4 a:hover { color: var(--paper); }
+    .shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 18px); align-items: start; }
+    .shots .wide { grid-column: 1 / -1; }
+    .shots figure { margin: 0; }
+    .shots button { display: block; width: 100%; padding: 0; border: 0; background: none; }
+    .shots img { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 14px 40px rgba(0, 0, 0, .4); transition: transform .4s var(--ease); }
+    .shots button:hover img { transform: translateY(-4px); }
+    .shots figcaption { margin-top: 8px; font-size: .9rem; color: var(--mist); line-height: 1.6; }
+    @media (max-width: 860px) { .case-intro { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
     /* 價目表下載 */
     .menu-card { max-width: 1120px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--margin) 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
     .menu-card h2 { color: var(--paper); margin-bottom: 12px; }
@@ -208,7 +232,7 @@
     footer nav a { text-decoration: none; transition: color .2s; }
     footer nav a:hover { color: var(--paper); }
 
-    dialog { width: min(760px, 94vw); max-height: 94svh; padding: 0; border: 0; border-radius: 3px; background: var(--night); color: var(--moon); }
+    dialog { width: min(1200px, 96vw); max-height: 94svh; padding: 0; border: 0; border-radius: 3px; background: var(--night); color: var(--moon); }
     dialog::backdrop { background: rgba(12, 11, 20, .82); }
     dialog .close { position: sticky; top: 0; float: right; z-index: 2; min-height: 44px; padding: 0 18px; border: 0; background: var(--gold); color: var(--night); font: 500 1rem var(--song); cursor: pointer; }
     dialog img { margin: auto; max-height: 88svh; width: auto; padding: 14px; }
@@ -251,6 +275,7 @@
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">選單</button>
     <nav id="nav" aria-label="本頁選單">
       <a href="#services">服務項目</a>
+      <a href="#cases">作品範例</a>
       <a href="#terms">合作方式</a>
       <a href="#menu">價目表</a>
       <a href="#ask">詢問委託</a>
@@ -304,6 +329,40 @@
         </div>
       </section>
     </div>
+
+    <!-- 作品範例 -->
+    <section class="cases" id="cases" aria-labelledby="cases-title">
+      <div class="sec-head">
+        <h2 id="cases-title">作品範例</h2>
+        <p class="eyebrow">CASE STUDY</p>
+      </div>
+      <div class="case-intro">
+        <div>
+          <h3>冬日選書市集｜品牌活動視覺</h3>
+          <p class="case-meta">概念提案 · 虛構品牌「霜木咖啡」</p>
+        </div>
+        <p>替一間咖啡店的冬季書市規劃整套視覺：寄給合作書店的提案簡報、宣傳用的 IG 系列圖文，以及貼在店裡的 A4 海報。以松葉綠與柿子橘做出冬天的溫度，用同一個拱窗插圖串起三種媒材，讓活動從招商、宣傳到現場都認得出來。</p>
+      </div>
+      <div class="case-group">
+        <h4>提案簡報 <span>5 頁 · 16:9</span><a href="commission/cases/winter-book-market-deck.pdf" target="_blank" rel="noopener">看完整 PDF</a></h4>
+        <div class="shots">
+          <figure class="wide"><button type="button" class="zoom" aria-label="放大：封面"><img src="commission/cases/deck-1.jpg" alt="簡報封面：冬日選書市集 攤商合作提案" loading="lazy" width="1920" height="1080"></button><figcaption>封面</figcaption></figure>
+          <figure><button type="button" class="zoom" aria-label="放大：活動概念"><img src="commission/cases/deck-2.jpg" alt="簡報第 2 頁：活動概念" loading="lazy" width="1920" height="1080"></button><figcaption>活動概念</figcaption></figure>
+          <figure><button type="button" class="zoom" aria-label="放大：市集內容"><img src="commission/cases/deck-3.jpg" alt="簡報第 3 頁：市集內容四個區塊" loading="lazy" width="1920" height="1080"></button><figcaption>市集內容</figcaption></figure>
+          <figure><button type="button" class="zoom" aria-label="放大：規模與時程"><img src="commission/cases/deck-4.jpg" alt="簡報第 4 頁：規模數字與時間軸" loading="lazy" width="1920" height="1080"></button><figcaption>規模與時程</figcaption></figure>
+          <figure><button type="button" class="zoom" aria-label="放大：招募方案"><img src="commission/cases/deck-5.jpg" alt="簡報第 5 頁：攤商招募方案與攤位費" loading="lazy" width="1920" height="1080"></button><figcaption>招募方案</figcaption></figure>
+        </div>
+      </div>
+      <div class="case-group">
+        <h4>社群圖文與海報 <span>IG 3 張系列 1080×1350 · A4 海報</span></h4>
+        <div class="shots">
+          <figure><button type="button" class="zoom" aria-label="放大：IG 1・主視覺"><img src="commission/cases/ig-1.jpg" alt="IG 第 1 張：市集主視覺與日期" loading="lazy" width="1080" height="1350"></button><figcaption>IG 1・主視覺</figcaption></figure>
+          <figure><button type="button" class="zoom" aria-label="放大：IG 2・活動亮點"><img src="commission/cases/ig-2.jpg" alt="IG 第 2 張：四個活動亮點" loading="lazy" width="1080" height="1350"></button><figcaption>IG 2・活動亮點</figcaption></figure>
+          <figure><button type="button" class="zoom" aria-label="放大：IG 3・參加方式"><img src="commission/cases/ig-3.jpg" alt="IG 第 3 張：交換書三步驟與活動資訊" loading="lazy" width="1080" height="1350"></button><figcaption>IG 3・參加方式</figcaption></figure>
+          <figure><button type="button" class="zoom" aria-label="放大：A4 海報"><img src="commission/cases/poster.jpg" alt="A4 活動海報：直排標題、拱窗插圖與活動資訊" loading="lazy" width="1240" height="1754"></button><figcaption>A4 海報</figcaption></figure>
+        </div>
+      </div>
+    </section>
 
     <!-- 其他服務 -->
     <section class="others" aria-labelledby="others-title">
@@ -418,13 +477,22 @@
 
   <dialog id="viewer" aria-label="價目表">
     <button class="close" type="button">關閉</button>
-    <img src="commission/menu.png" alt="委託價目表" width="2160" height="2700">
+    <img id="viewer-img" src="commission/menu.png" alt="委託價目表" width="2160" height="2700">
   </dialog>
 
   <script>
     // ── 價目表放大 ──
     const viewer = document.getElementById('viewer');
-    document.getElementById('menu-open').addEventListener('click', () => viewer.showModal());
+    const viewerImg = document.getElementById('viewer-img');
+    const openViewer = img => {
+      viewerImg.src = img.currentSrc || img.src;
+      viewerImg.alt = img.alt;
+      viewerImg.width = img.naturalWidth || img.width;
+      viewerImg.height = img.naturalHeight || img.height;
+      viewer.setAttribute('aria-label', img.alt);
+      viewer.showModal();
+    };
+    document.querySelectorAll('#menu-open, .zoom').forEach(btn => btn.addEventListener('click', () => openViewer(btn.querySelector('img'))));
     viewer.querySelector('.close').addEventListener('click', () => viewer.close());
     viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
 
@@ -457,7 +525,7 @@
 
     // ── 滾動顯現 ──
     document.documentElement.classList.add('js');
-    const revealEls = document.querySelectorAll('h2, .svc, .ledger li, .rules li, .notes, .flow li, .menu-card figure');
+    const revealEls = document.querySelectorAll('h2, .svc, .case-intro, .shots figure, .ledger li, .rules li, .notes, .flow li, .menu-card figure');
     revealEls.forEach(el => el.classList.add('reveal'));
     const io = new IntersectionObserver(entries => entries.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
