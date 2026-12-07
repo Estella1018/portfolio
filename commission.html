@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>委託合作｜吳巧妍</title>
+  <meta name="description" content="吳巧妍的委託合作頁：簡報美編、社群圖文、海報設計，以及網站、影音剪輯與文字企劃。價目、流程與詢價方式。">
+  <meta property="og:title" content="委託合作｜吳巧妍">
+  <meta property="og:description" content="把想法整理成形，讓創意不只停留在想像。簡報、社群圖文、海報設計委託開放中。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estella1018.github.io/portfolio/commission.html">
+  <meta property="og:image" content="https://estella1018.github.io/portfolio/commission/menu.png">
+  <link rel="icon" href="pictures/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="pictures/favicon.ico" sizes="48x48">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* 與作品集首頁共用同一套顏色與字體 */
+    :root {
+      --night: #1c1a2c;
+      --night-2: #262338;
+      --night-3: #302c45;
+      --paper: #ece2cc;
+      --paper-2: #e2d6bc;
+      --ink: #2a221c;
+      --ink-soft: #5e5045;
+      --gold: #c9a56b;
+      --seal: #a3392c;
+      --mist: #b3acc0;
+      --moon: #ece6da;
+
+      --kai: "LXGW WenKai TC", "Noto Serif TC", serif;
+      --song: "Noto Serif TC", serif;
+
+      --margin: clamp(16px, 4vw, 56px);
+      --page-pad: clamp(24px, 5vw, 72px);
+      --ease: cubic-bezier(.25, .7, .25, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--night); color: var(--moon); font: 400 1.0625rem/1.9 var(--song); }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; }
+    h1, h2, h3, p, figure, ol, dl, dd { margin: 0; }
+    h2 { font: 700 clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem)/1.35 var(--kai); letter-spacing: .02em; }
+    h3 { font: 700 1.3rem/1.5 var(--kai); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    section { scroll-margin-top: 72px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 24px;
+      background: var(--gold); color: var(--night); border: 0; border-radius: 3px; cursor: pointer;
+      font: 500 1rem/1 var(--song); text-decoration: none; letter-spacing: .04em;
+      transition: background-color .2s, transform .2s var(--ease);
+    }
+    .btn:hover { background: #d8b886; }
+    .btn:active { transform: translateY(1px); }
+    .btn.ghost { background: var(--night-2); color: var(--paper); }
+    .btn.ghost:hover { background: var(--night-3); }
+
+    .seal {
+      display: inline-block; width: 48px; height: 48px; flex: none;
+      color: var(--gold); transition: color .3s;
+    }
+    .seal svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .seal:hover { color: var(--paper); }
+    .seal .cursor { animation: seal-bob 1.4s ease-in-out infinite; transform-box: fill-box; }
+    @keyframes seal-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2.5px); } }
+    @media (prefers-reduced-motion: reduce) { .seal .cursor { animation: none; } }
+
+    /* ── 導覽 ── */
+    .bar {
+      position: fixed; inset: 0 0 auto; z-index: 30; height: 64px;
+      display: flex; align-items: center; justify-content: space-between; padding-inline: var(--margin);
+      background: var(--night);
+    }
+    .bar .back { font: 700 1.05rem/1 var(--kai); text-decoration: none; color: var(--paper); letter-spacing: .04em; }
+    .bar .back:hover { color: var(--gold); }
+    .bar nav { display: flex; gap: clamp(14px, 2.2vw, 32px); }
+    .bar nav a { text-decoration: none; font-size: .95rem; color: var(--mist); transition: color .2s; }
+    .bar nav a:hover { color: var(--paper); }
+    .menu-btn { display: none; background: none; border: 0; color: var(--paper); font: 500 1rem var(--song); min-height: 44px; padding: 0 4px; cursor: pointer; }
+    @media (max-width: 760px) {
+      .menu-btn { display: block; }
+      .bar nav { position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px var(--margin) 20px; background: var(--night); display: none; }
+      .bar nav.open { display: flex; }
+      .bar nav a { padding: 10px 0; font-size: 1.05rem; color: var(--moon); }
+    }
+
+    /* ── 首屏 ── */
+    .hero {
+      position: relative; overflow: hidden; min-height: 88svh;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 40px;
+      padding: 120px var(--margin) clamp(48px, 8vh, 96px); max-width: 1320px; margin: 0 auto;
+    }
+    .lamp {
+      position: absolute; right: -10vw; top: -30vh; width: 70vw; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(201, 165, 107, .14), rgba(201, 165, 107, .05) 55%, rgba(201, 165, 107, 0));
+    }
+    .hero > :not(.lamp) { position: relative; }
+    .hero .kind { color: var(--gold); font: 500 .95rem/1.6 var(--song); letter-spacing: .32em; margin-bottom: 14px; }
+    .hero h1 { font: 700 clamp(2.4rem, 1.7rem + 3vw, 4.2rem)/1.25 var(--kai); color: var(--paper); letter-spacing: .04em; }
+    .hero .lead { margin: 24px 0 32px; max-width: 32em; font-size: 1.125rem; color: var(--moon); }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero .tags { writing-mode: vertical-rl; list-style: none; padding: 0; display: flex; gap: 18px; font: 400 clamp(1.3rem, 1rem + 1vw, 1.8rem)/1.6 var(--kai); color: var(--paper); letter-spacing: .16em; margin-right: clamp(0px, 4vw, 64px); }
+    .hero .tags li:nth-child(odd) { color: var(--gold); }
+    @media (max-width: 760px) { .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 104px; } .hero .tags { display: none; } }
+
+    /* ── 紙頁 ── */
+    .page { background: var(--paper); color: var(--ink); max-width: 1120px; margin: 0 auto; padding: var(--page-pad); border-radius: 2px; }
+    .page p { max-width: 38em; }
+    .page-wrap { padding: clamp(24px, 5vw, 72px) var(--margin); }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: clamp(24px, 4vw, 40px); }
+    .sec-head p { color: var(--ink-soft); }
+    .eyebrow { font: 500 .85rem/1 var(--song); letter-spacing: .3em; color: var(--seal); }
+
+    /* 主打服務：三本攤開的帳冊 */
+    .featured { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
+    .svc { border-top: 2px solid var(--ink); padding-top: 18px; display: flex; flex-direction: column; }
+    .svc h3 { font-size: 1.5rem; }
+    .svc .from { color: var(--seal); font-weight: 600; letter-spacing: .04em; margin: 2px 0 14px; }
+    .svc .for { color: var(--ink-soft); font-size: 1rem; margin-bottom: 16px; }
+    .svc dl { display: grid; grid-template-columns: 1fr auto; row-gap: 6px; margin: 0 0 16px; font-size: 1rem; }
+    .svc dt { color: var(--ink-soft); }
+    .svc dd { margin: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+    .svc dt, .svc dd { padding-bottom: 6px; border-bottom: 1px dashed #cdbf9f; }
+    .svc ul { margin: auto 0 0; padding-left: 1.1em; font-size: .95rem; color: var(--ink-soft); }
+    .svc li::marker { content: "◆  "; color: var(--gold); font-size: .7em; }
+    @media (max-width: 860px) { .featured { grid-template-columns: 1fr; } }
+
+    /* 其他服務：深色帳目 */
+    .others { max-width: 1120px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--margin) 0; }
+    .others h2 { margin-bottom: 8px; color: var(--paper); }
+    .others > p { color: var(--mist); margin-bottom: 28px; }
+    .ledger { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 6vw, 72px); list-style: none; padding: 0; margin: 0; }
+    .ledger li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px dashed var(--night-3); }
+    .ledger b { font: 700 1.15rem/1.5 var(--kai); color: var(--paper); }
+    .ledger em { font-style: normal; color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .ledger span { grid-column: 1 / -1; color: var(--mist); font-size: .95rem; }
+    @media (max-width: 760px) { .ledger { grid-template-columns: 1fr; } }
+
+    /* 合作方式 */
+    .terms { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 64px); }
+    .rules { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .rules li { background: var(--paper-2); border-top: 2px solid var(--gold); padding: 14px 16px; font-size: .95rem; color: var(--ink-soft); line-height: 1.6; }
+    .rules b { display: block; font: 700 1.15rem/1.4 var(--kai); color: var(--ink); margin-bottom: 2px; }
+    .notes h3 { margin-bottom: 10px; }
+    .notes ul { margin: 0; padding-left: 1.1em; color: var(--ink-soft); }
+    .notes li { margin-bottom: 6px; }
+    .notes li::marker { content: "◆  "; color: var(--seal); font-size: .7em; }
+    @media (max-width: 860px) { .terms { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .rules { grid-template-columns: 1fr; } }
+
+    /* 委託流程 */
+    .flow { list-style: none; counter-reset: step; padding: 0; margin: clamp(40px, 6vw, 64px) 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .flow li { counter-increment: step; position: relative; padding-top: 44px; font-size: .95rem; color: var(--ink-soft); }
+    .flow li::before { content: counter(step, cjk-decimal); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--night); color: var(--gold); display: grid; place-items: center; font: 700 1rem/1 var(--kai); }
+    .flow li:not(:last-child)::after { content: ""; position: absolute; left: 44px; right: 4px; top: 17px; height: 1px; background: #b8a985; }
+    .flow b { display: block; font: 700 1.1rem/1.5 var(--kai); color: var(--ink); }
+    @media (max-width: 760px) { .flow { grid-template-columns: 1fr; } .flow li::after { display: none; } .flow li { padding: 0 0 0 48px; } }
+
+    /* 價目表下載 */
+    .menu-card { max-width: 1120px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) var(--margin) 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+    .menu-card h2 { color: var(--paper); margin-bottom: 12px; }
+    .menu-card p { color: var(--mist); margin-bottom: 24px; }
+    .menu-card figure button { display: block; padding: 0; border: 0; background: none; width: 100%; }
+    .menu-card img { width: 100%; height: auto; border-radius: 3px; box-shadow: 0 20px 60px rgba(0, 0, 0, .45); transition: transform .4s var(--ease); }
+    .menu-card figure button:hover img { transform: translateY(-4px) rotate(-.4deg); }
+    @media (max-width: 860px) { .menu-card { grid-template-columns: 1fr; } }
+
+    /* 詢價表單：沿用留言簿的信紙樣式 */
+    .ask { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 80px); }
+    .ask h2 { margin-bottom: 12px; }
+    .ask-aside p { color: var(--ink-soft); }
+    .ask-aside p + p { margin-top: .9em; }
+    .contact-lines { margin-top: 28px; display: grid; gap: 6px; font-size: 1rem; }
+    .contact-lines a { color: var(--ink); text-decoration-color: var(--gold); text-underline-offset: 4px; }
+    .contact-lines a:hover { color: var(--seal); }
+    .ask form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; }
+    .ask label { display: grid; gap: 2px; font: 700 1.05rem/1.5 var(--kai); color: var(--ink); }
+    .ask label.full, .ask .btn, #form-status { grid-column: 1 / -1; }
+    .ask input, .ask select, .ask textarea {
+      font: 400 1.0625rem/2.2 var(--song); color: var(--ink); background: transparent;
+      border: 0; border-bottom: 1px solid #b8a985; border-radius: 0; padding: 2px 2px; width: 100%;
+    }
+    .ask select { appearance: none; background: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%) right 10px center / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, var(--ink-soft) 50%) right 4px center / 6px 6px no-repeat; }
+    .ask textarea {
+      resize: vertical; border-bottom: 0; line-height: 2.2rem; padding-top: 0;
+      background: repeating-linear-gradient(transparent 0, transparent calc(2.2rem - 1px), #b8a985 calc(2.2rem - 1px), #b8a985 2.2rem);
+      background-attachment: local;
+    }
+    .ask input:focus, .ask select:focus, .ask textarea:focus { outline: none; border-color: var(--ink); }
+    .ask .btn { justify-self: start; background: var(--night); color: var(--paper); }
+    .ask .btn:hover { background: var(--night-3); }
+    .ask .btn:disabled { opacity: .6; cursor: progress; }
+    #form-status { min-height: 1.9em; font-size: 1rem; margin: 0; }
+    @media (max-width: 760px) { .ask, .ask form { grid-template-columns: 1fr; } }
+
+    footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 40px var(--margin) 48px; max-width: 1232px; margin: 0 auto; color: var(--mist); font-size: .95rem;
+    }
+    footer .sign { display: flex; align-items: center; gap: 16px; }
+    footer nav { display: flex; gap: 22px; }
+    footer nav a { text-decoration: none; transition: color .2s; }
+    footer nav a:hover { color: var(--paper); }
+
+    dialog { width: min(760px, 94vw); max-height: 94svh; padding: 0; border: 0; border-radius: 3px; background: var(--night); color: var(--moon); }
+    dialog::backdrop { background: rgba(12, 11, 20, .82); }
+    dialog .close { position: sticky; top: 0; float: right; z-index: 2; min-height: 44px; padding: 0 18px; border: 0; background: var(--gold); color: var(--night); font: 500 1rem var(--song); cursor: pointer; }
+    dialog img { margin: auto; max-height: 88svh; width: auto; padding: 14px; }
+
+    /* ══ 動畫與互動：沿用作品集的效果 ══ */
+    body, a, button, select { cursor: none; }
+    #cursor {
+      position: fixed; left: 0; top: 0; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold); pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+      transition: width .2s, height .2s, background-color .2s;
+    }
+    #cursor-glow {
+      position: fixed; left: 0; top: 0; width: 240px; height: 240px; border-radius: 50%;
+      pointer-events: none; z-index: 9990; transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(201, 165, 107, .07) 0%, rgba(92, 61, 117, .035) 50%, transparent 70%);
+    }
+    body:has(a:hover) #cursor, body:has(button:hover) #cursor { width: 32px; height: 32px; background: transparent; border: 1px solid var(--gold); }
+    input, textarea, dialog, dialog * { cursor: auto; }
+    @media (pointer: coarse) {
+      body, a, button, select { cursor: auto; }
+      #cursor, #cursor-glow { display: none; }
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .45;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+    main, footer { position: relative; z-index: 2; }
+    .js .reveal { opacity: 0; transform: translateY(25px); transition: opacity .8s ease, transform .8s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    .btn { transition: background-color .3s, transform .3s, box-shadow .3s; box-shadow: 0 4px 15px rgba(201, 165, 107, .2); }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(201, 165, 107, .4); }
+    @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+  </style>
+</head>
+<body>
+  <div id="cursor" aria-hidden="true"></div>
+  <div id="cursor-glow" aria-hidden="true"></div>
+  <header class="bar">
+    <a class="back" href="index.html">← 回到作品集</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">選單</button>
+    <nav id="nav" aria-label="本頁選單">
+      <a href="#services">服務項目</a>
+      <a href="#terms">合作方式</a>
+      <a href="#menu">價目表</a>
+      <a href="#ask">詢問委託</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="top">
+      <div class="lamp" aria-hidden="true"></div>
+      <div>
+        <p class="kind">委託合作 · COMMISSION</p>
+        <h1>把想法整理成形，<br>讓創意不只停留在想像。</h1>
+        <p class="lead">寫故事的人，也擅長替想法找到形狀。我提供簡報、社群圖文與海報設計，也接網站、影音與文字企劃，協助個人創作者、學生團隊與小型品牌，把零散的想法變成清楚、完整、有自己樣子的作品。</p>
+        <div class="actions">
+          <a class="btn" href="#ask">詢問委託</a>
+          <a class="btn ghost" href="#menu">看價目表</a>
+        </div>
+      </div>
+      <ul class="tags" aria-label="主打服務"><li>簡報</li><li>圖文</li><li>海報</li></ul>
+    </div>
+
+    <!-- 主打服務 -->
+    <div class="page-wrap">
+      <section class="page" id="services">
+        <div class="sec-head">
+          <h2>主打服務</h2>
+          <p class="eyebrow">FEATURED</p>
+        </div>
+        <div class="featured">
+          <article class="svc">
+            <h3>簡報美編</h3>
+            <p class="from">NT$1,500 起</p>
+            <p class="for">報告、提案、比賽簡報。內容已經有了，只差讓人一眼看懂。</p>
+            <dl><dt>5 頁</dt><dd>1,500</dd><dt>10 頁</dt><dd>2,500</dd><dt>15 頁</dt><dd>3,500</dd></dl>
+            <ul><li>既有內容的視覺統整與資訊層級</li><li>不含大量代寫</li></ul>
+          </article>
+          <article class="svc">
+            <h3>社群圖文</h3>
+            <p class="from">NT$500 起</p>
+            <p class="for">IG、Threads、粉專貼文，讓活動與品牌有一致的樣子。</p>
+            <dl><dt>單張圖文</dt><dd>500</dd><dt>3 張系列圖</dt><dd>1,500</dd><dt>5 張輪播圖</dt><dd>2,500</dd></dl>
+            <ul><li>依平台尺寸交付</li><li>文字請先提供，潤飾可加購</li></ul>
+          </article>
+          <article class="svc">
+            <h3>海報・宣傳圖</h3>
+            <p class="from">NT$800 起</p>
+            <p class="for">社團活動、展覽、講座，讓人路過就停下來看。</p>
+            <dl><dt>單張社群宣傳圖</dt><dd>800</dd><dt>A4 活動海報</dt><dd>1,200</dd><dt>主視覺延伸尺寸</dt><dd>300／款起</dd></dl>
+            <ul><li>可延伸成社群圖、橫幅等尺寸</li><li>印刷檔可另外約定</li></ul>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- 其他服務 -->
+    <section class="others" aria-labelledby="others-title">
+      <h2 id="others-title">其他服務</h2>
+      <p>需求較多、範圍因案而異的項目，請先告訴我想法，評估後報價。</p>
+      <ul class="ledger">
+        <li><b>企劃書・作品集排版</b><em>1,500 起</em><span>既有文字整理、版面統一、資訊層級調整</span></li>
+        <li><b>單頁式網站</b><em>3,500 起</em><span>個人介紹、活動宣傳、靜態資訊頁；不含後端與資料庫</span></li>
+        <li><b>資訊圖表・懶人包</b><em>1,000 起</em><span>單張資訊圖 1,000；多頁另行報價</span></li>
+        <li><b>Figma 介面・互動原型</b><em>2,500 起</em><span>基礎介面、操作流程、點擊式原型</span></li>
+        <li><b>短影音剪輯</b><em>800 起</em><span>60 秒內基本剪輯 800；含字幕、配樂、轉場 1,200</span></li>
+        <li><b>遊戲 UI・視覺企劃</b><em>2,000 起</em><span>選單、HUD、基礎互動流程，依畫面數量報價</span></li>
+        <li><b>一般影片剪輯</b><em>1,500 起</em><span>3 分鐘內基礎剪輯、字幕、音訊調整</span></li>
+        <li><b>文案・文字潤飾</b><em>500 起</em><span>短篇文案、社群貼文 500；既有文字潤飾 800 起</span></li>
+        <li><b>創意企劃・腳本</b><em>1,500 起</em><span>活動發想、短影音腳本、遊戲故事與世界觀</span></li>
+        <li><b>其他需求</b><em>歡迎詢價</em><span>還只是模糊的構想也沒關係，先來聊聊</span></li>
+      </ul>
+    </section>
+
+    <!-- 合作方式 -->
+    <div class="page-wrap">
+      <section class="page" id="terms">
+        <div class="sec-head">
+          <h2>合作方式</h2>
+          <p class="eyebrow">HOW WE WORK</p>
+        </div>
+        <div class="terms">
+          <ul class="rules">
+            <li><b>小額案件</b>NT$1,000 以下，全額先付款</li>
+            <li><b>一般案件</b>50% 訂金，完成後付 50% 尾款</li>
+            <li><b>修改次數</b>基本含 2 次修改</li>
+            <li><b>急件</b>依交期加收 30%～50%</li>
+            <li><b>超出範圍</b>需求變動時重新報價</li>
+            <li><b>交付</b>依報價時約定的格式與檔案</li>
+          </ul>
+          <div class="notes">
+            <h3>委託前請留意</h3>
+            <ul>
+              <li>請提供完整的素材與文字。</li>
+              <li>商用字體、圖片、音樂等授權費用另計。</li>
+              <li>是否交付原始可編輯檔，需事先約定。</li>
+              <li>網站案件不含永久維護、網域及主機費用。</li>
+              <li>不接受無限修改或沒有明確需求的無限期合作。</li>
+            </ul>
+          </div>
+        </div>
+        <ol class="flow" aria-label="委託流程">
+          <li><b>告訴我需求</b>想做什麼、預算、希望的交期</li>
+          <li><b>確認報價</b>範圍、修改次數、交付格式寫清楚</li>
+          <li><b>支付訂金</b>收到訂金後排入時程</li>
+          <li><b>製作與修改</b>提供初稿，含 2 次修改</li>
+          <li><b>尾款交件</b>付清尾款後交付完稿檔案</li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- 價目表 -->
+    <section class="menu-card" id="menu" aria-labelledby="menu-title">
+      <div>
+        <h2 id="menu-title">價目表</h2>
+        <p>所有價格均為起始估價，實際依需求、頁數、素材與交期調整。可以存下來，跟團隊討論預算時用。</p>
+        <a class="btn" href="commission/menu.png" download="吳巧妍_委託價目表.png">下載價目表</a>
+      </div>
+      <figure>
+        <button type="button" id="menu-open" aria-label="放大價目表"><img src="commission/menu.png" alt="委託價目表：簡報美編 1,500 起、社群圖文 500 起、海報 800 起，以及其他服務價格與合作規則" width="2160" height="2700" loading="lazy"></button>
+      </figure>
+    </section>
+
+    <!-- 詢問委託 -->
+    <div class="page-wrap">
+      <section class="page ask" id="ask">
+        <div class="ask-aside">
+          <h2>詢問委託</h2>
+          <p>告訴我你的想法、預算與預計交件時間，我會在兩天內回覆報價。</p>
+          <p>即使目前還只有一個模糊的構想，也可以先來討論看看。</p>
+          <div class="contact-lines">
+            <a href="mailto:wendy.violet0512@gmail.com">wendy.violet0512@gmail.com</a>
+            <a href="https://www.instagram.com/estella.violet1018/" target="_blank" rel="noopener">Instagram 私訊</a>
+          </div>
+        </div>
+        <form action="https://formspree.io/f/xqejovgw" method="POST" id="ask-form">
+          <input type="hidden" name="_subject" value="【委託詢問】作品集網站">
+          <label>你的名字<input type="text" name="name" autocomplete="name" required></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          <label>想委託的項目
+            <select name="service" required>
+              <option value="" selected disabled>請選擇</option>
+              <option>簡報美編</option><option>社群圖文</option><option>海報・宣傳圖</option>
+              <option>企劃書・作品集排版</option><option>資訊圖表・懶人包</option>
+              <option>影音剪輯</option><option>網站・Figma 原型</option><option>遊戲 UI・視覺企劃</option>
+              <option>文案・企劃・腳本</option><option>其他／還不確定</option>
+            </select>
+          </label>
+          <label>預算<input type="text" name="budget" placeholder="例如：2,000 左右"></label>
+          <label class="full">希望交件日期<input type="text" name="deadline" placeholder="例如：1 月 10 日前"></label>
+          <label class="full">需求說明<textarea name="message" rows="5" required placeholder="用途、頁數或尺寸、已有的素材……"></textarea></label>
+          <button class="btn" type="submit">送出詢問</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="sign"><span class="seal" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(36 27) rotate(45)"><path d="M-10 -24 H10 V-11 C10 2 5 12 0 24 C-5 12 -10 2 -10 -11 Z"/><path d="M-10 -17 H10"/><path class="cursor" d="M0 -9 L4.5 -3.5 L0 2 L-4.5 -3.5 Z" fill="currentColor" stroke="none"/><path d="M0 5 V20"/></g><path d="M15 48 C21 54 27 43 33 48 S44 55 51 48"/></svg></span>© 2026 吳巧妍 — Creative Services.</div>
+    <nav aria-label="社群">
+      <a href="https://www.instagram.com/estella.violet1018/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/estella.wu.83898" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.linkedin.com/in/estellawu1018/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </footer>
+
+  <dialog id="viewer" aria-label="價目表">
+    <button class="close" type="button">關閉</button>
+    <img src="commission/menu.png" alt="委託價目表" width="2160" height="2700">
+  </dialog>
+
+  <script>
+    // ── 價目表放大 ──
+    const viewer = document.getElementById('viewer');
+    document.getElementById('menu-open').addEventListener('click', () => viewer.showModal());
+    viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+
+    // ── 詢價表單 ──
+    const form = document.getElementById('ask-form');
+    const status = document.getElementById('form-status');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const btn = form.querySelector('button');
+      btn.disabled = true;
+      status.textContent = '送出中…';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error();
+        form.reset();
+        status.textContent = '已收到你的詢問，我會盡快回覆報價。';
+      } catch {
+        status.textContent = '沒有送出成功。請檢查網路後再按一次，或直接寄信給我。';
+      }
+      btn.disabled = false;
+    });
+
+    // ── 專屬古典游標 ──
+    const cursor = document.getElementById('cursor');
+    const glow = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = glow.style.left = e.clientX + 'px';
+      cursor.style.top = glow.style.top = e.clientY + 'px';
+    });
+
+    // ── 滾動顯現 ──
+    document.documentElement.classList.add('js');
+    const revealEls = document.querySelectorAll('h2, .svc, .ledger li, .rules li, .notes, .flow li, .menu-card figure');
+    revealEls.forEach(el => el.classList.add('reveal'));
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => io.observe(el));
+    addEventListener('scroll', () => {
+      document.querySelectorAll('.reveal:not(.visible)').forEach(el => {
+        if (el.getBoundingClientRect().top < innerHeight) { el.classList.add('visible'); io.unobserve(el); }
+      });
+    }, { passive: true });
+
+    // ── 手機選單 ──
+    const menuBtn = document.querySelector('.menu-btn');
+    const nav = document.getElementById('nav');
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.textContent = open ? '關閉' : '選單';
+    });
+    nav.addEventListener('click', e => {
+      if (e.target.tagName === 'A' && nav.classList.contains('open')) menuBtn.click();
+    });
+  </script>
+</body>
+</html>
